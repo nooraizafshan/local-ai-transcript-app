@@ -1,6 +1,7 @@
 import os
 import tempfile
 from contextlib import asynccontextmanager
+from pathlib import Path
 from typing import Annotated
 
 from dotenv import load_dotenv
@@ -10,7 +11,7 @@ from pydantic import BaseModel
 
 from transcription import TranscriptionService
 
-load_dotenv()
+load_dotenv(Path(__file__).with_name(".env"))
 
 
 class CleanRequest(BaseModel):
@@ -28,10 +29,10 @@ async def lifespan(app: FastAPI):
     print("🚀 Starting AI Transcript App...")
 
     service = TranscriptionService(
-        whisper_model=os.getenv("WHISPER_MODEL"),
-        llm_base_url=os.getenv("LLM_BASE_URL"),
-        llm_api_key=os.getenv("LLM_API_KEY"),
-        llm_model=os.getenv("LLM_MODEL"),
+        whisper_model=os.getenv("WHISPER_MODEL", "base.en"),
+        llm_base_url=os.getenv("LLM_BASE_URL", "http://localhost:11434/v1"),
+        llm_api_key=os.getenv("LLM_API_KEY", "ollama"),
+        llm_model=os.getenv("LLM_MODEL", "gemma3:4b"),
     )
     print("✅ Ready!")
     yield

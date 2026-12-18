@@ -120,9 +120,9 @@ The devcontainer is the easiest supported setup method for beginners.
 If you choose to install manually, you'll need:
 
 - Python 3.12+, Node.js 24+, [uv](https://docs.astral.sh/uv/), and an LLM server ([Ollama](https://ollama.com/) or [LM Studio](https://lmstudio.ai/))
-- Copy `backend/.env.example` to `backend/.env` and configure
+- Copy `backend/.env.example` to `backend/.env`. For a local Ollama install, set `LLM_BASE_URL=http://localhost:11434/v1` (the example uses the dev-container hostname `ollama`).
 - Install dependencies with `uv sync` (backend) and `npm install` (frontend)
-- Start your LLM server and pull models: `ollama pull llama3.1:8b`
+- Start your LLM server and pull the configured model: `ollama pull gemma3:4b`
 
 **For detailed setup, use the devcontainer above.**
 
